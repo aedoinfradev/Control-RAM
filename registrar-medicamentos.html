@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+    <title>Registrar medicamentos — Diab-Control</title>
+</head>
+<body data-page="registrar-medicamentos">
+    <main class="app-shell private-page" id="private-page" hidden>
+        <header class="page-header">
+            <p class="eyebrow">Diab-Control</p>
+            <h1>Registrar medicamentos</h1>
+            <p class="page-description">Crea la prescripción y asigna horarios específicos de toma.</p>
+            <nav class="private-nav" aria-label="Navegación privada">
+                <a href="./registro-glicemias.html">Registro</a>
+                <a href="./historial.html">Historial</a>
+                <a href="./horarios-recordatorio.html">Horarios</a>
+                <a href="./registrar-medicamentos.html" aria-current="page">Registrar medicamentos</a>
+                <a href="./ver-medicamentos.html">Ver medicamentos</a>
+                <button class="secondary-button" id="logout-button" type="button">Cerrar sesión</button>
+            </nav>
+            <p id="page-status" class="form-status" role="status" aria-live="polite"></p>
+        </header>
+
+        <section class="card" id="med-prescription-card" aria-labelledby="med-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Tratamiento farmacológico</p>
+                    <h2 id="med-title">Crear prescripción</h2>
+                </div>
+            </div>
+            <form id="med-prescription-form">
+                <p class="notice notice-muted">Si un dato no aparece en las listas, selecciona “Otro” e ingrésalo manualmente. Los valores nuevos quedarán disponibles para los demás usuarios registrados.</p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="med-diagnostico">Diagnóstico</label>
+                        <select id="med-diagnostico" name="diagnostico" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-diagnostico-nuevo" type="text" maxlength="100" aria-label="Nuevo diagnóstico" placeholder="Escribe el diagnóstico" hidden>
+                    </div>
+                    <div class="field hidden" id="med-medicamento-field">
+                        <label for="med-medicamento">Nombre del medicamento</label>
+                        <select id="med-medicamento" name="medicamento" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-medicamento-nuevo" type="text" maxlength="100" aria-label="Nuevo medicamento" placeholder="Escribe el medicamento" hidden>
+                    </div>
+                    <div class="field hidden" id="med-comercial-field">
+                        <label for="med-comercial">Nombre comercial</label>
+                        <select id="med-comercial" name="nombreComercial" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-comercial-nuevo" type="text" maxlength="100" aria-label="Nuevo nombre comercial" placeholder="Escribe el nombre comercial" hidden>
+                    </div>
+                    <div class="field hidden" id="med-gramaje-field">
+                        <label for="med-gramaje">Gramaje</label>
+                        <select id="med-gramaje" name="gramaje" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-gramaje-nuevo" type="text" maxlength="50" aria-label="Nuevo gramaje" placeholder="Escribe el gramaje" hidden>
+                    </div>
+                    <div class="field hidden" id="med-cantidad-field">
+                        <label for="med-cantidad">Cantidad</label>
+                        <select id="med-cantidad" name="cantidad" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-cantidad-nueva" type="text" inputmode="decimal" maxlength="20" aria-label="Nueva cantidad" placeholder="Escribe la cantidad" hidden>
+                    </div>
+                    <div class="field hidden" id="med-presentacion-field">
+                        <label for="med-presentacion">Presentación</label>
+                        <select id="med-presentacion" name="presentacion" required>
+                            <option value="" selected disabled>Seleccionar</option>
+                        </select>
+                        <input id="med-presentacion-nueva" type="text" maxlength="50" aria-label="Nueva presentación" placeholder="Escribe la presentación" hidden>
+                    </div>
+                    <div class="field select-container hidden" id="med-frecuencia-container">
+                        <span>Frecuencia y duración</span>
+                        <div class="inline-group">
+                            <label class="inline-label" for="med-frecuencia-horas">Cada</label>
+                            <input id="med-frecuencia-horas" name="frecuenciaHoras" type="number" min="1" step="1" inputmode="numeric" placeholder="--" class="num-input" required>
+                            <label class="inline-label" for="med-duracion-dias">Horas por</label>
+                            <input id="med-duracion-dias" name="duracionDias" type="number" min="1" step="1" inputmode="numeric" placeholder="--" class="num-input" required>
+                            <span class="inline-label">días</span>
+                        </div>
+                    </div>
+                    <label class="field hidden" id="med-hora-container" for="med-hora-inicio">
+                        <span>Hora de inicio <span class="field-hint">(24 h, HH:MM)</span></span>
+                        <input id="med-hora-inicio" name="horaInicio" type="text" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5" placeholder="HH:MM" title="Formato de 24 horas: HH:MM" autocomplete="off" required>
+                    </label>
+                </div>
+                <div class="form-footer">
+                    <p id="med-status" class="form-status" role="status" aria-live="polite"></p>
+                    <button class="primary-button" id="med-save-button" type="submit">Guardar prescripción</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+    <title>Historial — Diab-Control</title>
+</head>
+<body data-page="historial">
+    <main class="app-shell private-page" id="private-page" hidden>
+        <header class="page-header">
+            <p class="eyebrow">Diab-Control</p>
+            <h1>Historial de glicemias</h1>
+            <p class="page-description">Consulta, modifica o elimina tus mediciones registradas.</p>
+            <nav class="private-nav" aria-label="Navegación privada">
+                <a href="./registro-glicemias.html">Registro</a>
+                <a href="./historial.html" aria-current="page">Historial</a>
+                <a href="./horarios-recordatorio.html">Horarios</a>
+                <a href="./registrar-medicamentos.html">Registrar medicamentos</a>
+                <a href="./ver-medicamentos.html">Ver medicamentos</a>
+                <button class="secondary-button" id="logout-button" type="button">Cerrar sesión</button>
+            </nav>
+            <p id="page-status" class="form-status" role="status" aria-live="polite"></p>
+        </header>
+
+        <section class="card history-card" aria-labelledby="history-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Seguimiento</p>
+                    <h2 id="history-title">Historial de registros</h2>
+                </div>
+            </div>
+            <p class="notice notice-muted">
+                El historial muestra solo los registros de la cuenta activa. Para crear uno nuevo, usa la opción Registro.
+            </p>
+            <p id="history-status" class="form-status" role="status" aria-live="polite"></p>
+            <section id="history-editor" class="history-editor" aria-labelledby="history-editor-title" hidden>
+                <h3 id="history-editor-title">Editar registro</h3>
+                <form id="history-edit-form">
+                    <div class="form-grid">
+                        <label class="field" for="history-edit-time">
+                            <span>Hora <span class="field-hint">(24 h)</span></span>
+                            <input id="history-edit-time" name="hora" type="text" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5" placeholder="HH:MM" required>
+                        </label>
+                        <label class="field" for="history-edit-date">
+                            <span>Fecha</span>
+                            <input id="history-edit-date" name="fecha" type="date" required>
+                        </label>
+                        <label class="field" for="history-edit-glucose">
+                            <span>Glicemia</span>
+                            <input id="history-edit-glucose" name="glicemia" type="number" min="0" step="any" inputmode="decimal" required>
+                        </label>
+                        <label class="field" for="history-edit-reason">
+                            <span>Motivo</span>
+                            <select id="history-edit-reason" name="motivo" required>
+                                <option value="Ayunas">Ayunas</option>
+                                <option value="Almuerzo">Almuerzo</option>
+                                <option value="Cena">Cena</option>
+                                <option value="OnDemand">OnDemand</option>
+                            </select>
+                        </label>
+                        <label class="field" for="history-edit-recommended-dose">
+                            <span>Dosis recomendada</span>
+                            <input id="history-edit-recommended-dose" name="dosisRecomendada" type="number" min="0" step="any" inputmode="decimal">
+                        </label>
+                        <label class="field" for="history-edit-supplied-dose">
+                            <span>Dosis suministrada</span>
+                            <input id="history-edit-supplied-dose" name="dosisSuministrada" type="number" min="0" step="any" inputmode="decimal" required>
+                        </label>
+                    </div>
+                    <div class="form-footer">
+                        <p id="history-edit-status" class="form-status" role="status" aria-live="polite"></p>
+                        <div class="button-group">
+                            <button class="secondary-button" id="history-edit-cancel" type="button">Cancelar</button>
+                            <button class="primary-button" id="history-edit-save" type="submit">Guardar cambios</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">HH:MM 24HR</th>
+                            <th scope="col">DD/MM/AAAA</th>
+                            <th scope="col">Glicemia</th>
+                            <th scope="col">Motivo</th>
+                            <th scope="col">Dosis Recomendada</th>
+                            <th scope="col">Dosis suministrada</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr class="empty-row">
+                            <td colspan="7">Cargando registros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

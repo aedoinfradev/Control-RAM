@@ -1,0 +1,656 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172b4d;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.private-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.private-nav a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #cfd8e5;
+  border-radius: 9px;
+  color: #315a88;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.private-nav a:hover,
+.private-nav a[aria-current="page"] {
+  border-color: #2469b5;
+  background: #f3f8ff;
+  color: #1c5798;
+}
+
+.private-nav button {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .private-nav button {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top left, rgba(91, 156, 245, 0.1), transparent 34rem),
+    #f4f7fb;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #3574c5;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #142746;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+h2 {
+  margin-bottom: 0;
+  color: #172b4d;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.page-description {
+  margin-bottom: 0;
+  color: #5f7089;
+  font-size: 1rem;
+}
+
+.card {
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid #e4eaf2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(24, 53, 89, 0.06);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.notice {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px solid #d5e6fb;
+  border-radius: 10px;
+  background: #f3f8ff;
+  color: #315a88;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.notice-muted {
+  border-color: #e5eaf1;
+  background: #f7f9fc;
+  color: #62728a;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.auth-grid {
+  max-width: 760px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: #263b59;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.field-hint {
+  color: #718198;
+  font-size: 0.8rem;
+  font-weight: 450;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cfd8e5;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #172b4d;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.read-only-value {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 9px;
+  background: #f7f9fc;
+  color: #718198;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: #9eafc5;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #367bd0;
+  box-shadow: 0 0 0 3px rgba(54, 123, 208, 0.15);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-status {
+  margin: 0;
+  color: #37634d;
+  font-size: 0.875rem;
+}
+
+.primary-button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #2469b5;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.secondary-button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #cfd8e5;
+  border-radius: 9px;
+  background: #fff;
+  color: #315a88;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.secondary-button:hover {
+  background: #f3f8ff;
+}
+
+.text-button {
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2469b5;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.text-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.primary-button:hover {
+  background: #1c5798;
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+.primary-button:focus-visible {
+  outline: 3px solid rgba(54, 123, 208, 0.35);
+  outline-offset: 3px;
+}
+
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #e3e9f1;
+  border-radius: 10px;
+}
+
+.time-input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #cfd8e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b4d;
+  font: inherit;
+}
+
+.time-input:focus {
+  border-color: #367bd0;
+  outline: 3px solid rgba(54, 123, 208, 0.15);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e9edf3;
+  white-space: nowrap;
+}
+
+th {
+  background: #f7f9fc;
+  color: #5c6e86;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+td {
+  color: #263b59;
+  font-size: 0.9rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.empty-row td {
+  padding: 24px 16px;
+  color: #718198;
+  text-align: center;
+}
+
+.history-editor {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid #d5e6fb;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.history-editor h3 {
+  margin: 0 0 18px;
+  color: #172b4d;
+  font-size: 1rem;
+}
+
+.history-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.history-actions .secondary-button,
+.history-delete-button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.history-delete-button {
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.history-delete-button:hover {
+  background: #fef2f2;
+}
+
+.history-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 24px, 520px);
+    padding: 36px 0 48px;
+  }
+
+  .card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+}
+/* Módulo de prescripción de medicamentos */
+.med-full-span {
+  grid-column: 1 / -1;
+}
+
+.select-container {
+  border: 1px solid #cfd8e5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #f7f9fc;
+}
+
+.inline-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inline-label {
+  color: #263b59;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.num-input {
+  width: 72px;
+  min-height: 40px;
+  padding: 6px 8px;
+  text-align: center;
+  border: 1px solid #cfd8e5;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b4d;
+  font-size: 0.9rem;
+}
+
+.num-input:focus {
+  border-color: #367bd0;
+  outline: 3px solid rgba(54, 123, 208, 0.15);
+}
+
+.separator {
+  margin: 0 2px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #263b59;
+}
+
+.med-status-error {
+  color: #b91c1c;
+}
+
+.med-status-success {
+  color: #166534;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .med-full-span {
+    grid-column: auto;
+  }
+
+/* Módulo: Ver medicamentos */
+.destacar1 {
+  background-color: #efd7d6;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #5d0803;
+  border-left: 6px solid #b00f07;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+}
+
+.destacar2 {
+  background-color: #e6f7ff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #003366;
+  border-left: 6px solid #3399ff;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.vermed-lista {
+  display: grid;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.vermed-item-card {
+  border: 1px solid #e3e9f1;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fbfcfe;
+}
+
+.vermed-dato {
+  margin: 0 0 10px;
+  color: #263b59;
+  font-size: 0.95rem;
+}
+
+.vermed-dosis-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f7;
+  flex-wrap: wrap;
+}
+
+.vermed-dosis-info {
+  font-size: 0.92rem;
+  color: #172b4d;
+}
+
+.vermed-estado-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  background: #e9edf3;
+  color: #475569;
+}
+
+.vermed-estado-badge.is-realizada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.vermed-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.vermed-btn-pend {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.vermed-btn-ok {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.vermed-btn-pend:disabled,
+.vermed-btn-ok:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vermed-imagen-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #edf1f7;
+}
+
+.vermed-imagen-box img {
+  max-width: 100px;
+  max-height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #d5dde8;
+}
+
+.vermed-divider {
+  border: 0;
+  height: 3px;
+  background: #5d0803;
+  margin: 14px 0 0;
+  border-radius: 2px;
+}
+
+
+}
+
+.vermed-editor {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid #d5e6fb;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.vermed-editor h3 {
+  margin: 0 0 18px;
+  color: #172b4d;
+  font-size: 1rem;
+}
+
+.vermed-tratamiento-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.vermed-btn-delete {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fff;
+  color: #b91c1c;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.vermed-btn-delete:hover {
+  background: #fef2f2;
+}
+
+.vermed-btn-delete:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

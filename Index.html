@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+    <title>Acceso — Diab-Control</title>
+</head>
+<body data-page="access">
+    <main class="app-shell">
+        <header class="page-header">
+            <p class="eyebrow">Diab-Control</p>
+            <h1>Acceso</h1>
+            <p class="page-description">Inicia sesión para guardar y consultar tus registros.</p>
+        </header>
+
+        <section class="card auth-card" id="auth-card" aria-labelledby="auth-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Acceso privado</p>
+                    <h2 id="auth-title">Iniciar sesión</h2>
+                </div>
+            </div>
+            <p class="notice">Usa tu cuenta para acceder únicamente a tus registros.</p>
+            <form id="auth-form">
+                <div class="form-grid auth-grid">
+                    <label class="field" for="auth-email">
+                        <span>Correo electrónico</span>
+                        <input id="auth-email" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="field" for="auth-password">
+                        <span>Contraseña</span>
+                        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+                    </label>
+                </div>
+                <div class="form-footer">
+                    <p id="auth-status" class="form-status" role="status" aria-live="polite"></p>
+                    <div class="button-group">
+                        <button class="secondary-button" id="create-account-button" type="button">Crear cuenta</button>
+                        <button class="primary-button" type="submit">Iniciar sesión</button>
+                    </div>
+                </div>
+            </form>
+            <button class="text-button" id="reset-password-button" type="button">Restablecer contraseña</button>
+        </section>
+    </main>
+</body>
+</html>

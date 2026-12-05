@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+    <title>Registro de glicemias — Diab-Control</title>
+</head>
+<body data-page="glucemias">
+    <main class="app-shell private-page" id="private-page" hidden>
+        <header class="page-header">
+            <p class="eyebrow">Diab-Control</p>
+            <h1>Registro de glicemias</h1>
+            <p class="page-description">Ingresa una medición de glicemia.</p>
+            <nav class="private-nav" aria-label="Navegación privada">
+                <a href="./registro-glicemias.html" aria-current="page">Registro</a>
+                <a href="./historial.html">Historial</a>
+                <a href="./horarios-recordatorio.html">Horarios</a>
+                <a href="./registrar-medicamentos.html">Registrar medicamentos</a>
+                <a href="./ver-medicamentos.html">Ver medicamentos</a>
+                <button class="secondary-button" id="logout-button" type="button">Cerrar sesión</button>
+            </nav>
+            <p id="page-status" class="form-status" role="status" aria-live="polite"></p>
+        </header>
+
+        <section class="card" aria-labelledby="form-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Nueva medición</p>
+                    <h2 id="form-title">Datos de la medición</h2>
+                </div>
+            </div>
+            <form id="glucose-form">
+                <div class="form-grid">
+                    <label class="field" for="hora">
+                        <span>Hora <span class="field-hint">(24 h)</span></span>
+                        <input id="hora" name="hora" type="text" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5" placeholder="HH:MM" title="Formato de 24 horas: HH:MM" autocomplete="off" required>
+                    </label>
+                    <label class="field" for="fecha">
+                        <span>Fecha <span class="field-hint">(DD/MM/AAAA)</span></span>
+                        <input id="fecha" name="fecha" type="date" required>
+                    </label>
+                    <label class="field" for="glicemia">
+                        <span>Glicemia</span>
+                        <input id="glicemia" name="glicemia" type="number" min="0" step="any" inputmode="decimal" required>
+                    </label>
+                    <label class="field" for="motivo">
+                        <span>Motivo de la medición</span>
+                        <select id="motivo" name="motivo" required>
+                            <option value="" selected disabled>Selecciona un motivo</option>
+                            <option value="Ayunas">Ayunas</option>
+                            <option value="Almuerzo">Almuerzo</option>
+                            <option value="Cena">Cena</option>
+                            <option value="OnDemand">OnDemand</option>
+                        </select>
+                    </label>
+                    <div class="field">
+                        <span id="dosis-recomendada-label">Dosis recomendada</span>
+                        <output class="read-only-value" id="dosis-recomendada" for="glicemia">No disponible</output>
+                    </div>
+                    <label class="field" for="dosis-suministrada">
+                        <span>Dosis suministrada</span>
+                        <input id="dosis-suministrada" name="dosis-suministrada" type="number" min="0" step="any" inputmode="decimal" required>
+                    </label>
+                </div>
+                <div class="form-footer">
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                    <button class="primary-button" id="save-button" type="submit">Guardar registro</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

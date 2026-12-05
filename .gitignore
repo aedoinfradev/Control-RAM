@@ -1,0 +1,14 @@
+# Archivos locales excluidos de Git
+firestore-rules-para-copiar.txt
+
+# Dependencias
+node_modules/
+
+# Archivos de compilación
+www/
+dist/
+.angular/
+
+# Archivos temporales
+*.log
+.cache/

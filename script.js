@@ -1465,7 +1465,7 @@ onAuthStateChanged(auth, (user) => {
 
   if (!user) {
     initializedUserId = undefined;
-    window.location.replace("./Index.html");
+    window.location.replace("./index.html");
     return;
   }
 

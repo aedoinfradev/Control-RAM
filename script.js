@@ -741,13 +741,19 @@ async function cargarCatalogosMedicamentos() {
 
   const diagJson = await diagRes.json();
   const dosisJson = await dosisRes.json();
+  const dosisLocal = dosisJson.Dosis;
+  if (!Array.isArray(dosisLocal?.Cantidades) || !Array.isArray(dosisLocal?.Presentaciones)) {
+    throw new Error("El formato de Dosis.json no es válido.");
+  }
 
   medCatalogoData = [
     ...(Array.isArray(diagJson.Diagnostico) ? diagJson.Diagnostico : []),
     ...medicamentosCompartidos.docs.map((documento) => documento.data())
   ];
   medDosisData = [
-    ...(Array.isArray(dosisJson.Dosis) ? dosisJson.Dosis : []),
+    ...dosisLocal.Cantidades.flatMap((Cantidad) =>
+      dosisLocal.Presentaciones.map((presentacion) => ({ Cantidad, presentacion }))
+    ),
     ...dosisCompartidas.docs.map((documento) => documento.data())
   ];
 

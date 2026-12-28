@@ -741,13 +741,34 @@ async function cargarCatalogosMedicamentos() {
 
   const diagJson = await diagRes.json();
   const dosisJson = await dosisRes.json();
+  const diagnosticosLocales = diagJson.Diagnostico;
+  if (
+    !Array.isArray(diagnosticosLocales) ||
+    diagnosticosLocales.some(
+      (diagnostico) =>
+        !Array.isArray(diagnostico.Medicamentos) ||
+        diagnostico.Medicamentos.some((medicamento) => !Array.isArray(medicamento.Gramajes))
+    )
+  ) {
+    throw new Error("El formato de Diagnostico.json no es válido.");
+  }
   const dosisLocal = dosisJson.Dosis;
   if (!Array.isArray(dosisLocal?.Cantidades) || !Array.isArray(dosisLocal?.Presentaciones)) {
     throw new Error("El formato de Dosis.json no es válido.");
   }
 
   medCatalogoData = [
-    ...(Array.isArray(diagJson.Diagnostico) ? diagJson.Diagnostico : []),
+    ...diagnosticosLocales.flatMap(({ Diagnostico, Medicamentos }) =>
+      Medicamentos.flatMap(
+        ({ "Nombre Medicamento": nombreMedicamento, "Nombre comercial": nombreComercial, Gramajes }) =>
+          Gramajes.map((gramaje) => ({
+            Diagnostico,
+            "Nombre Medicamento": nombreMedicamento,
+            "Nombre comercial": nombreComercial,
+            gramaje
+          }))
+      )
+    ),
     ...medicamentosCompartidos.docs.map((documento) => documento.data())
   ];
   medDosisData = [

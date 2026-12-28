@@ -76,6 +76,9 @@ let initializedUserId;
 const enlacesModulosDiabetes = document.querySelectorAll(
   '.private-nav a[href="./registro-glicemias.html"], .private-nav a[href="./historial.html"]'
 );
+for (const enlace of document.querySelectorAll('.private-nav a[href="./horarios-recordatorio.html"]')) {
+  enlace.hidden = true;
+}
 
 function diagnosticoEsDiabetes(diagnostico) {
   return typeof diagnostico === "string" && diagnostico.toLowerCase().includes("diabetes");
@@ -1606,6 +1609,11 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) {
     initializedUserId = undefined;
     window.location.replace("./index.html");
+    return;
+  }
+
+  if (pageName === "horarios") {
+    window.location.replace("./ver-medicamentos.html");
     return;
   }
 

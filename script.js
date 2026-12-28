@@ -1109,10 +1109,10 @@ function parseFechaISO(fechaISO) {
   return fecha;
 }
 
-function formatearFechaDDMMAAAA(fechaISO) {
+function formatearFechaCorta(fechaISO) {
   const fecha = parseFechaISO(fechaISO);
   if (!fecha) return "";
-  return `${String(fecha.getUTCDate()).padStart(2, "0")}${String(fecha.getUTCMonth() + 1).padStart(2, "0")}${fecha.getUTCFullYear()}`;
+  return `${String(fecha.getUTCDate()).padStart(2, "0")}-${String(fecha.getUTCMonth() + 1).padStart(2, "0")}-${String(fecha.getUTCFullYear()).slice(-2)}`;
 }
 
 function sumarDiasFecha(fechaISO, dias) {
@@ -1278,7 +1278,7 @@ function renderVermedLista() {
 
       const info = document.createElement("div");
       info.className = "vermed-dosis-info";
-      info.textContent = `Día ${formatearFechaDDMMAAAA(d.fecha)}: ${d.hora} `;
+      info.textContent = `Día ${formatearFechaCorta(d.fecha)}: ${d.hora} `;
 
       const badge = document.createElement("span");
       badge.className = `vermed-estado-badge ${estadoActual === "realizada" ? "is-realizada" : ""}`;
@@ -1523,7 +1523,7 @@ async function actualizarEstadoDosisVermed(pIndex, indice, nuevoEstado) {
     prescripcion.estadoDosis = estadosActuales;
     renderVermedLista();
     const dosis = prescripcion.horarioDosis[indice];
-    setVermedStatus(`Dosis del ${formatearFechaDDMMAAAA(dosis.fecha)} a las ${dosis.hora} marcada como ${nuevoEstado}.`);
+    setVermedStatus(`Dosis del ${formatearFechaCorta(dosis.fecha)} a las ${dosis.hora} marcada como ${nuevoEstado}.`);
   } catch (error) {
     console.error("Error al actualizar estado de dosis:", error);
     setVermedStatus(`Error al actualizar estado de dosis (${error.code ?? error.message}).`, true);

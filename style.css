@@ -35,6 +35,11 @@
   color: #1c5798;
 }
 
+.private-nav a[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .private-nav button {
   margin-left: auto;
 }

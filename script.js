@@ -73,6 +73,51 @@ const savedSchedulesBody = document.querySelector("#saved-schedules-body");
 let stopWatchingHistory;
 let initializedUserId;
 
+const enlacesModulosDiabetes = document.querySelectorAll(
+  '.private-nav a[href="./registro-glicemias.html"], .private-nav a[href="./historial.html"]'
+);
+for (const enlace of enlacesModulosDiabetes) {
+  enlace.addEventListener("click", (event) => {
+    if (enlace.getAttribute("aria-disabled") === "true") {
+      event.preventDefault();
+    }
+  });
+}
+
+function diagnosticoEsDiabetes(diagnostico) {
+  return typeof diagnostico === "string" && diagnostico.toLowerCase().includes("diabetes");
+}
+
+function actualizarAccesoModulosDiabetes(habilitado) {
+  for (const enlace of enlacesModulosDiabetes) {
+    if (habilitado) {
+      enlace.removeAttribute("aria-disabled");
+      enlace.removeAttribute("tabindex");
+      enlace.removeAttribute("title");
+    } else {
+      enlace.setAttribute("aria-disabled", "true");
+      enlace.tabIndex = -1;
+      enlace.title = "Registra un medicamento para diabetes para habilitar este módulo.";
+    }
+  }
+
+  if (pageStatus) {
+    pageStatus.textContent = habilitado
+      ? ""
+      : "Registra un medicamento con un diagnóstico que incluya “diabetes” para habilitar Registro e Historial.";
+  }
+}
+
+async function usuarioTieneMedicamentoParaDiabetes(uid) {
+  const snapshot = await getDocs(
+    query(collection(db, "prescripciones"), where("ownerId", "==", uid))
+  );
+  return snapshot.docs.some((documento) => {
+    const prescripcion = documento.data();
+    return diagnosticoEsDiabetes(prescripcion.diagnostico ?? prescripcion.Diagnostico);
+  });
+}
+
 
 
 
@@ -1036,6 +1081,10 @@ medForm.addEventListener("submit", async (event) => {
     }
     await batch.commit();
 
+    if (diagnosticoEsDiabetes(diagnostico)) {
+      actualizarAccesoModulosDiabetes(true);
+    }
+
     if (isNewMedication) {
       medCatalogoData.push(medicationEntry);
     }
@@ -1418,6 +1467,9 @@ vermedEditForm?.addEventListener("submit", async (event) => {
       horarioDosis: nuevoHorario,
       estadoDosis: nuevosEstados
     });
+    actualizarAccesoModulosDiabetes(
+      vermedPrescripciones.some((item) => diagnosticoEsDiabetes(item.diagnostico))
+    );
     cerrarEditorVermed();
     renderVermedLista();
     setVermedStatus("Tratamiento actualizado. Los estados de las dosis con el mismo día y hora se conservaron; las nuevas quedan pendientes.");
@@ -1444,6 +1496,9 @@ async function eliminarTratamientoVermed(prescripcion, button) {
   try {
     await deleteDoc(doc(db, "prescripciones", prescripcion.id));
     vermedPrescripciones = vermedPrescripciones.filter((item) => item.id !== prescripcion.id);
+    actualizarAccesoModulosDiabetes(
+      vermedPrescripciones.some((item) => diagnosticoEsDiabetes(item.diagnostico))
+    );
     if (vermedEditForm.dataset.prescriptionId === prescripcion.id) {
       cerrarEditorVermed();
     }
@@ -1536,7 +1591,7 @@ vermedRefreshButton?.addEventListener("click", async () => {
   await cargarPrescripcionesVermed(user.uid);
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (stopWatchingHistory) {
     stopWatchingHistory();
     stopWatchingHistory = undefined;
@@ -1544,7 +1599,16 @@ onAuthStateChanged(auth, (user) => {
 
   if (pageName === "access") {
     if (user) {
-      window.location.replace("./registro-glicemias.html");
+      try {
+        const habilitado = await usuarioTieneMedicamentoParaDiabetes(user.uid);
+        if (auth.currentUser?.uid !== user.uid) return;
+        window.location.replace(
+          habilitado ? "./registro-glicemias.html" : "./registrar-medicamentos.html"
+        );
+      } catch (error) {
+        console.error("No se pudo verificar el acceso a Registro e Historial:", error);
+        authStatus.textContent = "No se pudo verificar si tienes un medicamento para diabetes. Intenta de nuevo.";
+      }
     }
     return;
   }
@@ -1560,15 +1624,41 @@ onAuthStateChanged(auth, (user) => {
     return;
   }
 
+  let tieneMedicamentoDiabetes;
+  try {
+    tieneMedicamentoDiabetes = await usuarioTieneMedicamentoParaDiabetes(user.uid);
+  } catch (error) {
+    if (auth.currentUser?.uid !== user.uid) return;
+    console.error("No se pudo verificar el acceso a Registro e Historial:", error);
+    actualizarAccesoModulosDiabetes(false);
+    privatePage.hidden = false;
+    if (pageStatus) {
+      pageStatus.textContent = "No se pudo verificar tu acceso a Registro e Historial. Intenta recargar la página.";
+    }
+    const moduloRestringido = pageName === "glucemias"
+      ? glucoseInput?.closest(".card")
+      : pageName === "historial"
+        ? historyBody?.closest(".card")
+        : null;
+    if (moduloRestringido) {
+      moduloRestringido.hidden = true;
+    }
+    return;
+  }
+  if (auth.currentUser?.uid !== user.uid) return;
+
+  actualizarAccesoModulosDiabetes(tieneMedicamentoDiabetes);
+  if (!tieneMedicamentoDiabetes && ["glucemias", "historial"].includes(pageName)) {
+    window.location.replace("./registrar-medicamentos.html");
+    return;
+  }
+
   if (initializedUserId === user.uid) {
     return;
   }
 
   initializedUserId = user.uid;
   privatePage.hidden = false;
-  if (pageStatus) {
-    pageStatus.textContent = "";
-  }
 
   if (pageName === "glucemias") {
     setDeviceDateTime();

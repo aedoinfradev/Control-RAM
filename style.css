@@ -28,16 +28,15 @@
   text-decoration: none;
 }
 
+.private-nav a[hidden] {
+  display: none;
+}
+
 .private-nav a:hover,
 .private-nav a[aria-current="page"] {
   border-color: #2469b5;
   background: #f3f8ff;
   color: #1c5798;
-}
-
-.private-nav a[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 .private-nav button {

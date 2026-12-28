@@ -76,13 +76,6 @@ let initializedUserId;
 const enlacesModulosDiabetes = document.querySelectorAll(
   '.private-nav a[href="./registro-glicemias.html"], .private-nav a[href="./historial.html"]'
 );
-for (const enlace of enlacesModulosDiabetes) {
-  enlace.addEventListener("click", (event) => {
-    if (enlace.getAttribute("aria-disabled") === "true") {
-      event.preventDefault();
-    }
-  });
-}
 
 function diagnosticoEsDiabetes(diagnostico) {
   return typeof diagnostico === "string" && diagnostico.toLowerCase().includes("diabetes");
@@ -90,15 +83,7 @@ function diagnosticoEsDiabetes(diagnostico) {
 
 function actualizarAccesoModulosDiabetes(habilitado) {
   for (const enlace of enlacesModulosDiabetes) {
-    if (habilitado) {
-      enlace.removeAttribute("aria-disabled");
-      enlace.removeAttribute("tabindex");
-      enlace.removeAttribute("title");
-    } else {
-      enlace.setAttribute("aria-disabled", "true");
-      enlace.tabIndex = -1;
-      enlace.title = "Registra un medicamento para diabetes para habilitar este módulo.";
-    }
+    enlace.hidden = !habilitado;
   }
 
   if (pageStatus) {

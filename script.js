@@ -587,6 +587,8 @@ const medFrecuenciaContainer = document.querySelector("#med-frecuencia-container
 const medHoraContainer = document.querySelector("#med-hora-container");
 const medFrecuenciaHorasInput = document.querySelector("#med-frecuencia-horas");
 const medDuracionDiasInput = document.querySelector("#med-duracion-dias");
+const medFechaInicioContainer = document.querySelector("#med-fecha-inicio-container");
+const medFechaInicioInput = document.querySelector("#med-fecha-inicio");
 const medHoraInicioInput = document.querySelector("#med-hora-inicio");
 const medImagenInput = document.querySelector("#med-imagen");
 const medSaveButton = document.querySelector("#med-save-button");
@@ -670,6 +672,7 @@ function updateMedVisibility() {
   medCantidadField.hidden = !tieneGramaje;
   medPresentacionField.hidden = !tieneCantidad;
   medFrecuenciaContainer.hidden = !tienePresentacion;
+  medFechaInicioContainer.hidden = !tienePresentacion;
   medHoraContainer.hidden = !tienePresentacion;
 }
 
@@ -711,6 +714,7 @@ function resetDesdePresentacion() {
   medPresentacionSelect.value = "";
   medFrecuenciaHorasInput.value = "";
   medDuracionDiasInput.value = "";
+  medFechaInicioInput.value = fechaLocalISO(new Date());
   medHoraInicioInput.value = "";
   updateMedVisibility();
 }
@@ -802,6 +806,8 @@ function actualizarOpcionesCatalogo() {
 }
 
 if (medForm) {
+medFechaInicioInput.value = fechaLocalISO(new Date());
+
 medDiagnosticoSelect.addEventListener("change", () => {
   updateCustomInput(medDiagnosticoSelect, medDiagnosticoNuevoInput);
   resetDesdeMedicamento();
@@ -946,6 +952,7 @@ medForm.addEventListener("submit", async (event) => {
 
   const frecuencia = Number(medFrecuenciaHorasInput.value);
   const duracion = Number(medDuracionDiasInput.value);
+  const fechaInicio = medFechaInicioInput.value;
   const horaInicio = medHoraInicioInput.value;
   const horaValida = isValid24HourTime(horaInicio);
   const diagnostico = getCatalogValue(medDiagnosticoSelect, medDiagnosticoNuevoInput);
@@ -964,6 +971,7 @@ medForm.addEventListener("submit", async (event) => {
     !presentacion ||
     !Number.isFinite(frecuencia) || frecuencia <= 0 ||
     !Number.isFinite(duracion) || duracion <= 0 ||
+    !parseFechaISO(fechaInicio) ||
     !horaValida
   ) {
     setMedStatus("Completa todos los campos con valores válidos.", true);
@@ -1006,6 +1014,7 @@ medForm.addEventListener("submit", async (event) => {
       presentacion,
       frecuencia,
       duracion,
+      fechaInicio,
       horaInicio,
       ownerId: user.uid,
       uid: user.uid,
@@ -1078,12 +1087,59 @@ function setVermedStatus(message, isError = false) {
   vermedStatus.classList.toggle("med-status-error", isError);
 }
 
-function calcularHorarioDosis(horaInicio, frecuencia, duracion) {
+function fechaLocalISO(fecha) {
+  return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
+}
+
+function parseFechaISO(fechaISO) {
+  const coincidencia = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(fechaISO ?? ""));
+  if (!coincidencia) return null;
+
+  const [year, month, day] = coincidencia.slice(1).map(Number);
+  const fecha = new Date(0);
+  fecha.setUTCHours(0, 0, 0, 0);
+  fecha.setUTCFullYear(year, month - 1, day);
+  if (
+    fecha.getUTCFullYear() !== year ||
+    fecha.getUTCMonth() !== month - 1 ||
+    fecha.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return fecha;
+}
+
+function formatearFechaDDMMAAAA(fechaISO) {
+  const fecha = parseFechaISO(fechaISO);
+  if (!fecha) return "";
+  return `${String(fecha.getUTCDate()).padStart(2, "0")}${String(fecha.getUTCMonth() + 1).padStart(2, "0")}${fecha.getUTCFullYear()}`;
+}
+
+function sumarDiasFecha(fechaISO, dias) {
+  const fecha = parseFechaISO(fechaISO);
+  if (!fecha) return "";
+  fecha.setUTCDate(fecha.getUTCDate() + dias);
+  return `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, "0")}-${String(fecha.getUTCDate()).padStart(2, "0")}`;
+}
+
+function obtenerFechaInicioPrescripcion(prescripcion) {
+  if (parseFechaISO(prescripcion.fechaInicio)) return prescripcion.fechaInicio;
+
+  const fechaCreacion = prescripcion.createdAt?.toDate?.();
+  return fechaLocalISO(
+    fechaCreacion instanceof Date && Number.isFinite(fechaCreacion.getTime())
+      ? fechaCreacion
+      : new Date()
+  );
+}
+
+function calcularHorarioDosis(fechaInicio, horaInicio, frecuencia, duracion) {
   const [horaStr, minutoStr] = String(horaInicio || "08:00").split(":");
   const hora = parseInt(horaStr, 10);
   const minuto = parseInt(minutoStr, 10);
 
   if (
+    !parseFechaISO(fechaInicio) ||
     !Number.isInteger(hora) || hora < 0 || hora > 23 ||
     !Number.isInteger(minuto) || minuto < 0 || minuto > 59 ||
     !Number.isSafeInteger(frecuencia) || frecuencia <= 0 ||
@@ -1100,10 +1156,12 @@ function calcularHorarioDosis(horaInicio, frecuencia, duracion) {
 
   for (let indice = 0; indice < totalDosis; indice++) {
     const minutosDesdeInicio = indice * intervaloMinutos;
-    const minutosDelDia = (minutosInicio + minutosDesdeInicio) % (24 * 60);
-    const dia = Math.floor((minutosInicio + minutosDesdeInicio) / (24 * 60)) + 1;
+    const minutosAcumulados = minutosInicio + minutosDesdeInicio;
+    const minutosDelDia = minutosAcumulados % (24 * 60);
+    const diasDesdeInicio = Math.floor(minutosAcumulados / (24 * 60));
     horario.push({
-      dia,
+      dia: diasDesdeInicio + 1,
+      fecha: sumarDiasFecha(fechaInicio, diasDesdeInicio),
       hora: `${String(Math.floor(minutosDelDia / 60)).padStart(2, "0")}:${String(minutosDelDia % 60).padStart(2, "0")}`
     });
   }
@@ -1135,13 +1193,13 @@ function obtenerDosisVentana(horarioDosis, estadosDosis) {
 function conservarEstadosDosis(horarioAnterior, estadosAnteriores, horarioNuevo) {
   const estadosPorHorario = new Map(
     horarioAnterior.map((dosis, index) => [
-      `${dosis.dia}|${dosis.hora}`,
+      `${dosis.fecha}|${dosis.hora}`,
       estadosAnteriores[index] || "pendiente"
     ])
   );
 
   return horarioNuevo.map((dosis) =>
-    estadosPorHorario.get(`${dosis.dia}|${dosis.hora}`) || "pendiente"
+    estadosPorHorario.get(`${dosis.fecha}|${dosis.hora}`) || "pendiente"
   );
 }
 
@@ -1220,7 +1278,7 @@ function renderVermedLista() {
 
       const info = document.createElement("div");
       info.className = "vermed-dosis-info";
-      info.textContent = `Día ${d.dia}: ${d.hora} `;
+      info.textContent = `Día ${formatearFechaDDMMAAAA(d.fecha)}: ${d.hora} `;
 
       const badge = document.createElement("span");
       badge.className = `vermed-estado-badge ${estadoActual === "realizada" ? "is-realizada" : ""}`;
@@ -1291,6 +1349,7 @@ function abrirEditorVermed(prescripcion) {
     "presentacion",
     "frecuencia",
     "duracion",
+    "fechaInicio",
     "horaInicio"
   ]) {
     vermedEditForm.elements.namedItem(field).value = prescripcion[field] ?? "";
@@ -1324,15 +1383,17 @@ vermedEditForm?.addEventListener("submit", async (event) => {
     presentacion: String(values.get("presentacion")).trim(),
     frecuencia: Number(values.get("frecuencia")),
     duracion: Number(values.get("duracion")),
+    fechaInicio: String(values.get("fechaInicio")),
     horaInicio: String(values.get("horaInicio"))
   };
   const nuevoHorario = calcularHorarioDosis(
+    tratamiento.fechaInicio,
     tratamiento.horaInicio,
     tratamiento.frecuencia,
     tratamiento.duracion
   );
   if (!nuevoHorario.length) {
-    vermedEditStatus.textContent = "Revisa la frecuencia, duración y hora de inicio.";
+    vermedEditStatus.textContent = "Revisa la fecha, frecuencia, duración y hora de inicio.";
     vermedEditStatus.classList.add("med-status-error");
     return;
   }
@@ -1417,7 +1478,9 @@ async function cargarPrescripcionesVermed(uid) {
     const docs = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }));
 
     vermedPrescripciones = docs.map((p) => {
+      const fechaInicio = obtenerFechaInicioPrescripcion(p);
       const horarioDosis = calcularHorarioDosis(
+        fechaInicio,
         p.horaInicio || "08:00",
         Number(p.frecuencia),
         Number(p.duracion)
@@ -1426,6 +1489,7 @@ async function cargarPrescripcionesVermed(uid) {
 
       return {
         ...p,
+        fechaInicio,
         horarioDosis,
         estadoDosis: horarioDosis.map((_, index) => estados[index] || "pendiente"),
         imagenBase64: p.imagenBase64 || null
@@ -1459,7 +1523,7 @@ async function actualizarEstadoDosisVermed(pIndex, indice, nuevoEstado) {
     prescripcion.estadoDosis = estadosActuales;
     renderVermedLista();
     const dosis = prescripcion.horarioDosis[indice];
-    setVermedStatus(`Dosis del día ${dosis.dia} a las ${dosis.hora} marcada como ${nuevoEstado}.`);
+    setVermedStatus(`Dosis del ${formatearFechaDDMMAAAA(dosis.fecha)} a las ${dosis.hora} marcada como ${nuevoEstado}.`);
   } catch (error) {
     console.error("Error al actualizar estado de dosis:", error);
     setVermedStatus(`Error al actualizar estado de dosis (${error.code ?? error.message}).`, true);
